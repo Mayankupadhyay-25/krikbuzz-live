@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: krikbuzz-live-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/health
+    buildCommand: npm ci && npm run build
+    startCommand: npm run db:migrate:prod && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: SIMULATOR_INTERVAL_MS
+        value: "2500"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
